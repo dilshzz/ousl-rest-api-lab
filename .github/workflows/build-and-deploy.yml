@@ -1,0 +1,73 @@
+
+
+name: eei6369-app Build and Deploy
+ 
+on:
+
+  push:
+
+    branches:
+
+      - main
+ 
+  pull_request:
+
+    branches:
+
+      - main
+ 
+permissions:
+
+  contents: read
+ 
+jobs:
+
+  build:
+
+    name: Build and Test Student API
+
+    runs-on: ubuntu-latest
+ 
+    steps:
+
+      # 1. Checkout source code
+
+      - name: Checkout source code
+
+        uses: actions/checkout@v4
+ 
+      # 2. Set up Java 17
+
+      - name: Set up Java 17
+
+        uses: actions/setup-java@v4
+
+        with:
+
+          distribution: temurin
+
+          java-version: '17'
+
+          cache: maven
+ 
+      # 3. Give Maven wrapper execution permission
+
+      - name: Set Maven wrapper permission
+
+        run: chmod +x mvnw
+ 
+      # 4. Build and run tests
+
+      - name: Build and run tests
+
+        run: ./mvnw -B clean verify
+ 
+      # 5. Generate application JAR
+
+      - name: Build application JAR
+
+        run: ./mvnw -B package -DskipTests
+
+ 
+
+ 
