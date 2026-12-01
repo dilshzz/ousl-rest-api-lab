@@ -1,73 +1,54 @@
-
-
 name: eei6369-app Build and Deploy
  
 on:
-
   push:
-
     branches:
-
       - main
- 
   pull_request:
-
     branches:
-
       - main
  
 permissions:
-
   contents: read
  
 jobs:
-
   build:
-
     name: Build and Test Student API
-
     runs-on: ubuntu-latest
  
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: eei6369-lab-db
+          POSTGRES_USER: eei6369admin
+          POSTGRES_PASSWORD: abcABC123abAB12
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U eei6369admin -d eei6369-lab-db"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+ 
+    env:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/eei6369-lab-db
+      SPRING_DATASOURCE_USERNAME: eei6369admin
+      SPRING_DATASOURCE_PASSWORD: abcABC123abAB12
+ 
     steps:
-
-      # 1. Checkout source code
-
       - name: Checkout source code
-
         uses: actions/checkout@v4
  
-      # 2. Set up Java 17
-
       - name: Set up Java 17
-
         uses: actions/setup-java@v4
-
         with:
-
           distribution: temurin
-
           java-version: '17'
-
           cache: maven
  
-      # 3. Give Maven wrapper execution permission
-
       - name: Set Maven wrapper permission
-
         run: chmod +x mvnw
  
-      # 4. Build and run tests
-
       - name: Build and run tests
-
         run: ./mvnw -B clean verify
- 
-      # 5. Generate application JAR
-
-      - name: Build application JAR
-
-        run: ./mvnw -B package -DskipTests
-
- 
-
- 
