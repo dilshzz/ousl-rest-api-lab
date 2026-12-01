@@ -1,0 +1,25 @@
+
+spring:
+  application:
+    name: eei6369-app
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/eei6369}
+    username: ${DB_USERNAME:eei6369admin}
+    password: ${DB_PASSWORD:abcABC123abAB12}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      data-source-properties:
+        sslmode: verify-ca
+        sslrootcert: ${DB_SSL_ROOT_CERT}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
