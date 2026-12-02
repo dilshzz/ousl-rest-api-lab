@@ -70,7 +70,7 @@ jobs:
             -t 028135679839.dkr.ecr.ap-southeast-2.amazonaws.com/eei6369-app:latest .
 
       - name: Trivy Security Scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.28.0
         with:
           image-ref: 028135679839.dkr.ecr.ap-southeast-2.amazonaws.com/eei6369-app:${{ github.sha }}
           format: table
